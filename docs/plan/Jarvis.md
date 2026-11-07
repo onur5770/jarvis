@@ -25,3 +25,5 @@ Sadece benim kullanacağım, **tamamen local** çalışan bir sesli asistan:
 - [[Jarvis - Test Sonuçları]] — Aşama 1 ölçümleri
 - [[Jarvis - Kararlar]] — alınan kararlar
 - [[Jarvis - Açık Sorular]] — karar bekleyen konular
+
+> **7 Kasım 2026:** Proje beklemeye alındı. Kod ve bu notların kopyası gizli GitHub reposunda: https://github.com/onur5770/jarvis — devam ederken önce reponun içindeki `DEVAM.md` okunacak.
