@@ -1,0 +1,67 @@
+# Jarvis ayarları. Değiştirdikten sonra Jarvis'i yeniden başlat.
+
+[wake]
+model = "hey_jarvis"
+threshold = 0.4            # düşük = daha kolay uyanır, yüksek = daha az yanlış alarm
+
+[listen]
+start_timeout = 5.0        # "hey jarvis"ten sonra konuşmaya başlaman için beklenen süre (sn)
+followup_timeout = 20.0    # cevaptan sonra "hey jarvis" demeden devam edebileceğin süre (sn)
+end_silence = 0.8          # bu kadar susunca cümlen bitti sayılır (sn)
+max_duration = 15.0        # tek seferde en uzun konuşma (sn)
+min_speech = 0.3           # bundan kısa sesler yok sayılır (sn)
+vad_threshold = 0.5
+
+[stt]
+model = "large-v3-turbo"
+device = "cuda"
+compute_type = "int8_float16"
+beam_size = 1
+hotwords = "Jarvis, Claude Code, YouTube, Google, Spotify, GitHub, token, kapan, tamamen kapan, hatırlat, pil"
+
+[llm]
+model = "qwen3.5:4b"            # sohbet kalitesi daha iyi (Aşama 2 testi); hızlı alternatif: qwen3:4b-instruct
+temperature = 0.1            # düşük = araç seçiminde tutarlı
+num_ctx = 8192             # araç tanımları + geçmiş için
+history_turns = 6          # hatırlanan son konuşma turu sayısı
+max_tokens = 120           # cevap uzunluğu üst sınırı (sesli asistan için kısa tut)
+
+[tts]
+engine = "piper"
+voice = "models/piper/eren.onnx"
+tempo = 1.12               # büyük = yavaş
+noise_scale = 0.45         # tonlama değişkenliği
+noise_w = 0.60             # ritim değişkenliği
+comma_pause = 0.12         # virgülde ek duraklama (sn)
+sentence_pause = 0.45      # cümleler arası duraklama (sn)
+robot = true               # hafif robot efekti
+
+[audio]
+# Yankı engellemeli sanal cihazlar (~/.config/pipewire/pipewire.conf.d/60-jarvis-echo-cancel.conf).
+# Bulunamazsa varsayılan mikrofon/hoparlör kullanılır ve söz kesme kapanır.
+input_target = "jarvis_ec_source"
+output_target = "jarvis_ec_sink"
+output_margin = 0.35       # konuşma bittikten sonra dinlemeye geçmeden önce bekleme (Bluetooth gecikmesi için)
+
+[bargein]
+enabled = true             # Jarvis konuşurken "Jarvis" diyerek sözünü kesebilme
+check_every = 0.6          # konuşurken kaç saniyede bir "Jarvis" dedin mi diye bakılsın
+min_speech = 0.3
+vad_threshold = 0.5
+end_silence = 0.7          # söz kestikten sonra cümleni bitirdin sayılması için sessizlik (sn)
+max_command = 10.0
+
+[tools]
+# "hepsi"  → bilgi okuma (pil, saat, notları okuma...) dışındaki HER işlemden önce onay ister (şimdilik bu)
+# "riskli" → sadece silme, kapatma gibi riskli işlemlerde onay ister (Jarvis'e güvendiğinde)
+onay_modu = "hepsi"
+dry_run = false            # true → araçlar ne yapacağını yazar ama gerçekte yapmaz
+confirm_timeout = 6.0      # onay sorusuna cevap için bekleme (sn); cevap yoksa İPTAL
+notes_dir = "~/Masaüstü/Notlar/Jarvis Notları"   # "not al" buraya yazar (sadece ekleme yapar)
+
+[tools.folders]            # klasör/proje takma adları: "jarvis projesini aç" → ~/jarvis
+jarvis = "~/jarvis"
+notlar = "~/Masaüstü/Notlar"
+
+[assistant]
+greeting = "Hizmetinizdeyim efendim."   # açılışta söylenir, boş bırakırsan susar

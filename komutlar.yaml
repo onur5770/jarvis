@@ -1,0 +1,51 @@
+# Jarvis'e kod yazmadan yeni komut ekle.
+#
+# Her komut için:
+#   ad:           aracın adı (Türkçe karakter yok, boşluk yerine alt çizgi)
+#   açıklama:     ne yaptığı — Jarvis hangi cümlede bu komutu kullanacağına BUNA bakarak karar verir,
+#                 o yüzden açık yaz
+#   komut:        çalışacak komut; {parametre} yerleri senin cümlenden doldurulur
+#   parametreler: (isteğe bağlı) yer tutucular, ör. [sorgu]
+#   onay:         (isteğe bağlı) YAZMAZSAN Jarvis önce "onaylıyor musunuz?" diye sorar.
+#                 Zararsız bir komutsa:  onay: false
+#   söyle:        (isteğe bağlı) iş bitince Jarvis'in söyleyeceği cümle
+#   kabuk:        (isteğe bağlı) true → komutta |, && gibi kabuk özellikleri kullanabilirsin
+#
+# Kaydettikten sonra Jarvis'e "araçları yenile" de (yeniden başlatmana gerek yok).
+
+- ad: cop_kutusunu_bosalt
+  açıklama: Çöp kutusunu boşaltır, içindeki dosyalar kalıcı olarak silinir.
+  komut: gio trash --empty
+  söyle: Çöp kutusu boşaltıldı efendim.
+  # onay yazılmadı → Jarvis önce onay ister
+
+- ad: wifi_kapat
+  açıklama: Kablosuz ağı (Wi-Fi) kapatır, internet bağlantısı kesilir.
+  komut: nmcli radio wifi off
+  söyle: Wi-Fi kapatıldı efendim.
+
+- ad: wifi_ac
+  açıklama: Kablosuz ağı (Wi-Fi) açar.
+  komut: nmcli radio wifi on
+  onay: false
+  söyle: Wi-Fi açıldı efendim.
+
+- ad: gece_isigi_ac
+  açıklama: Ekranın gece ışığını (mavi ışık filtresi, sarı ekran) açar.
+  komut: gsettings set org.gnome.settings-daemon.plugins.color night-light-enabled true
+  onay: false
+  söyle: Gece ışığı açıldı efendim.
+
+- ad: gece_isigi_kapat
+  açıklama: Ekranın gece ışığını (mavi ışık filtresi) kapatır.
+  komut: gsettings set org.gnome.settings-daemon.plugins.color night-light-enabled false
+  onay: false
+  söyle: Gece ışığı kapatıldı efendim.
+
+# Parametreli örnek (açmak için başındaki # işaretlerini sil):
+# - ad: kelime_anlami
+#   açıklama: Bir kelimenin anlamını TDK sözlüğünde açar.
+#   komut: xdg-open "https://sozluk.gov.tr/?kelime={kelime}"
+#   parametreler: [kelime]
+#   onay: false
+#   söyle: "{kelime} kelimesini sözlükte açıyorum efendim."
