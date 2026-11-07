@@ -15,13 +15,24 @@ FRAME = 480          # 30 ms @ 16 kHz
 FRAME_S = FRAME / 16000
 
 
+def level(frame: np.ndarray) -> float:
+    """Ses seviyesi 0..1 (−60 dBFS → 0, −10 dBFS → 1)."""
+    rms = float(np.sqrt(np.mean(frame.astype(np.float32) ** 2))) / 32768 + 1e-9
+    return min(1.0, max(0.0, (20 * np.log10(rms) + 60) / 50))
+
+
 class Listener:
     def __init__(self, mic: Mic, cfg: dict):
         self.mic = mic
         self.cfg = cfg
 
-    def capture(self, start_timeout: float) -> np.ndarray | None:
-        """Bir konuşmayı kaydeder. Konuşma olmazsa ya da çok kısaysa None döner."""
+    def capture(self, start_timeout: float, abort=None, on_level=None, on_start=None) -> np.ndarray | None:
+        """Bir konuşmayı kaydeder. Konuşma olmazsa ya da çok kısaysa None döner.
+
+        abort   : threading.Event — kurulursa (ör. arayüzden komut geldi) hemen None döner
+        on_level: her 80 ms'de mikrofon seviyesi (0..1) ile çağrılır (arayüzdeki küre için)
+        on_start: konuşma başladığı an bir kez çağrılır
+        """
         c = self.cfg
         vad = VAD()  # her kayıtta temiz durum
         pre = collections.deque(maxlen=int(0.3 / FRAME_S))  # ilk hece kesilmesin
@@ -31,11 +42,15 @@ class Listener:
         deadline = time.monotonic() + start_timeout + c["max_duration"] + 2
 
         while time.monotonic() < deadline:
+            if abort is not None and abort.is_set():
+                return None
             frame = self.mic.read(timeout=0.5)
             if frame is None:
                 if not self.mic.alive:
                     return None
                 continue
+            if on_level:
+                on_level(level(frame))
             x = np.concatenate([rest, frame])
             n = len(x) // FRAME * FRAME
             rest = x[n:]
@@ -47,6 +62,8 @@ class Listener:
                     if is_speech:
                         started, buf = True, list(pre)
                         speech = FRAME_S
+                        if on_start:
+                            on_start()
                     else:
                         waited += FRAME_S
                         if waited >= start_timeout:

@@ -52,16 +52,27 @@ end_silence = 0.7          # söz kestikten sonra cümleni bitirdin sayılması 
 max_command = 10.0
 
 [tools]
-# "hepsi"  → bilgi okuma (pil, saat, notları okuma...) dışındaki HER işlemden önce onay ister (şimdilik bu)
-# "riskli" → sadece silme, kapatma gibi riskli işlemlerde onay ister (Jarvis'e güvendiğinde)
-onay_modu = "hepsi"
+# "hepsi"  → bilgi okuma (pil, saat, notları okuma...) dışındaki HER işlemden önce onay ister
+# "riskli" → sadece riskli işlemlerde onay ister: uygulama kapatma, hafızadan silme, hatırlatmaları silme,
+#            ve komutlar.yaml'da "onay: false" yazılmamış her şey (çöp kutusu, Wi-Fi kapatma...)  ← şu an bu
+onay_modu = "riskli"
 dry_run = false            # true → araçlar ne yapacağını yazar ama gerçekte yapmaz
 confirm_timeout = 6.0      # onay sorusuna cevap için bekleme (sn); cevap yoksa İPTAL
 notes_dir = "~/Masaüstü/Notlar/Jarvis Notları"   # "not al" buraya yazar (sadece ekleme yapar)
+sehir = ""               # hava durumu için varsayılan şehir ("hava nasıl" deyince), ör. "Ankara"
 
 [tools.folders]            # klasör/proje takma adları: "jarvis projesini aç" → ~/jarvis
 jarvis = "~/jarvis"
 notlar = "~/Masaüstü/Notlar"
+
+[spotify]
+client_id = ""   # boşsa Jarvis Spotify'da sadece ARAMA açar; doluysa (ve giriş yapıldıysa) doğrudan çalar
+                 # kurulum: .venv/bin/python -m jarvis.tools.spotify_auth
+ulke = "TR"      # Spotify araması bu ülkede çalınabilen sonuçları getirir
+
+[arayuz]
+yazili_cevap_sesli = true   # arayüzden YAZARAK sorduğunda Jarvis sesli de cevap versin mi (false → sadece yazı)
+onay_bekleme = 30.0         # yazılı komutta onay düğmesi için bekleme süresi (sn)
 
 [assistant]
 greeting = "Hizmetinizdeyim efendim."   # açılışta söylenir, boş bırakırsan susar

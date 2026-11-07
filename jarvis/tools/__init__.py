@@ -86,7 +86,7 @@ def tool(name, description, params=None, required=None, confirm=False, confirm_t
     return deco
 
 
-BUILTIN_MODULES = ["web", "desktop", "media", "system", "reminders", "notes", "memory", "claude_usage"]
+BUILTIN_MODULES = ["web", "desktop", "media", "system", "reminders", "notes", "memory", "claude_usage", "weather", "spotify", "messaging", "display", "knowledge"]
 
 
 class Registry:

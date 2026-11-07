@@ -52,6 +52,15 @@ class Memory:
         self._save()
         return removed
 
+    def remove_exact(self, fact: str) -> bool:
+        """Arayüzden silme: sadece birebir aynı kayıt silinir (tahmin yok)."""
+        for i, f in enumerate(self.facts):
+            if f["fact"] == fact:
+                self.facts.pop(i)
+                self._save()
+                return True
+        return False
+
     def prompt_block(self) -> str:
         if not self.facts:
             return "Henüz kayıtlı bir bilgi yok."

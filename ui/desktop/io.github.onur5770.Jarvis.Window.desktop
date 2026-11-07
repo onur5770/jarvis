@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Jarvis
+Comment=Türkçe sesli asistan
+Exec=/usr/bin/python3 /home/onur/jarvis/ui/window/jarvis_window.py
+Icon=audio-input-microphone-symbolic
+Terminal=false
+Categories=Utility;
+StartupNotify=true
+StartupWMClass=io.github.onur5770.Jarvis.Window
+DBusActivatable=false

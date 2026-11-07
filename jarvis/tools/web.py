@@ -59,8 +59,8 @@ def open_url(ctx, url: str):
     return ToolResult(f"{_display(u)} açılıyor efendim.", data={"url": u})
 
 
-@tool("web_search", "Google'da veya YouTube'da arama yapar. YouTube'da bir şarkı, müzik ya da video "
-      "açmak/izlemek/dinlemek için de bunu kullan (site='youtube').",
+@tool("web_search", "Google'da veya YouTube'da arama yapar. Kullanıcı YouTube derse şarkı/video açmak için "
+      "de bunu kullan (site='youtube'). YouTube denmeyen şarkı/playlist istekleri spotify_play'e gider.",
       {"query": STR, "site": {"type": "string", "enum": ["google", "youtube"]}}, ["query"], confirm_text=_q_search)
 def web_search(ctx, query: str, site: str = "google"):
     q = urllib.parse.quote_plus(query.strip())

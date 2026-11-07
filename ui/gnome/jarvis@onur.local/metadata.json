@@ -1,0 +1,8 @@
+{
+  "uuid": "jarvis@onur.local",
+  "name": "Jarvis",
+  "description": "Jarvis sesli asistanı: üst çubukta durumu gösteren yüz ve küçük panel",
+  "shell-version": ["46"],
+  "version": 1,
+  "url": ""
+}

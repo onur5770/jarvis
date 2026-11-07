@@ -25,7 +25,13 @@ def is_hallucination(text: str) -> bool:
 class STT:
     def __init__(self, cfg: dict):
         self.cfg = cfg
-        self.model = WhisperModel(cfg["model"], device=cfg["device"], compute_type=cfg["compute_type"])
+        kw = dict(device=cfg["device"], compute_type=cfg["compute_type"])
+        try:
+            # Önce bilgisayardaki kopya: internete hiç çıkmasın (yavaş/engelli ağda açılış takılıyordu)
+            self.model = WhisperModel(cfg["model"], local_files_only=True, **kw)
+        except Exception:
+            log.info("Whisper modeli bilgisayarda yok, indiriliyor...")
+            self.model = WhisperModel(cfg["model"], **kw)
         self.transcribe(np.zeros(16000, dtype=np.int16))  # ısınma
 
     def transcribe(self, audio16: np.ndarray) -> str:

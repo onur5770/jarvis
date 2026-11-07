@@ -15,6 +15,8 @@ from typing import Callable, Iterator
 
 import ollama
 
+from .textfix import fix_turkish
+
 log = logging.getLogger(__name__)
 
 SYSTEM = """Senin adın Jarvis. Kullanıcının bilgisayarında çalışan, Türkçe konuşan kişisel sesli asistansın.
@@ -30,6 +32,7 @@ KURALLAR:
    Araç çağırmadan asla "açtım", "yaptım", "not aldım", "hatırlayacağım" deme.
 6. Kullanıcı AÇIKÇA pil, RAM, işlemci, disk, internet ya da ekran kartını sorarsa bilgiyi UYDURMA, system_info aracını çağır.
    "Nasılsın" senin hâlini sorar, bilgisayarın durumunu değil.
+   Hava durumu sorulursa asla tahmin etme, weather aracını çağır (şehir söylenmediyse city boş kalsın).
 7. "Şunu hatırla / unutma" → remember. "... hatırlat" → set_reminder.
    "Not al" diyorsa cümlede "yarın" gibi bir zaman geçse bile take_note kullan (hatırlatma kurma).
 8. İsteği yapacak bir araç yoksa yapamayacağını kısaca söyle.
@@ -119,6 +122,12 @@ class Brain:
         self.client.chat(model=self.cfg["model"], messages=[{"role": "user", "content": "merhaba"}],
                          options=self._options(), think=False, keep_alive=-1)
 
+    def ask(self, prompt: str, max_tokens: int = 160) -> str:
+        """Tek seferlik, sohbet geçmişine girmeyen istek (ör. bulunan kaynaklardan cevap çıkarmak)."""
+        r = self.client.chat(model=self.cfg["model"], messages=[{"role": "user", "content": prompt}],
+                             options=self._options() | {"num_predict": max_tokens}, think=False, keep_alive=-1)
+        return fix_turkish((r.message.content or "").strip())
+
     def reset(self):
         self.turns.clear()
 
@@ -145,11 +154,13 @@ class Brain:
                 buf += msg.content or ""
                 sentences, buf = split_sentences(buf)
                 for s in sentences:
+                    s = fix_turkish(s)
                     said.append(s)
                     yield "say", s
             if buf.strip():
-                said.append(buf.strip())
-                yield "say", buf.strip()
+                s = fix_turkish(buf.strip())
+                said.append(s)
+                yield "say", s
             if calls:
                 log.info("🔧 araç çağrısı: %s",
                          ", ".join(f"{c.name}({json.dumps(c.args, ensure_ascii=False)})" for c in calls))

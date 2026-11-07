@@ -4,8 +4,9 @@
   python -m jarvis --yazi           yazarak konuş, Jarvis sesli cevap versin (test için)
   python -m jarvis --wav a.wav ...  kayıtlı ses dosyalarını komut gibi işle (test için)
 
-  --kuru    araçlar ne yapacağını yazar ama gerçekte yapmaz (site açmaz, müziği durdurmaz...)
-  --sessiz  hoparlöre ses gönderme
+  --kuru          araçlar ne yapacağını yazar ama gerçekte yapmaz (site açmaz, müziği durdurmaz...)
+  --sessiz        hoparlöre ses gönderme
+  --mikrofonsuz   mikrofonu hiç açma: sadece arayüzden yazılı komut (kütüphanede arayüz denemek için)
 """
 
 import argparse
@@ -34,12 +35,14 @@ def main():
     ap.add_argument("--config", help="farklı bir config.toml")
     ap.add_argument("--sessiz", action="store_true", help="hoparlöre ses gönderme (test)")
     ap.add_argument("--kuru", action="store_true", help="araçlar gerçekte bir şey yapmasın (test)")
+    ap.add_argument("--mikrofonsuz", action="store_true", help="mikrofonu açma, sadece arayüzden yazı")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
     setup_logging(args.verbose)
 
     cfg = load(args.config)
     from .assistant import Assistant  # ağır importlar loglama ayarlandıktan sonra
+    from .bus import AlreadyRunning
 
     try:
         if args.yazi:
@@ -47,7 +50,9 @@ def main():
         elif args.wav:
             Assistant(cfg, use_mic=False, silent=args.sessiz, dry_run=args.kuru, mode="wav").run_wav(args.wav)
         else:
-            Assistant(cfg, silent=args.sessiz, dry_run=args.kuru).run()
+            Assistant(cfg, use_mic=not args.mikrofonsuz, silent=args.sessiz, dry_run=args.kuru, ui=True).run()
+    except AlreadyRunning:
+        logging.getLogger("jarvis").warning("Jarvis zaten çalışıyor, ikinci kez açılmadı")
     except KeyboardInterrupt:
         logging.getLogger("jarvis").info("kapatıldı (Ctrl+C)")
 

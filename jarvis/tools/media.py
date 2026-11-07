@@ -31,7 +31,8 @@ _Q_VOL = {"up": "Sesi biraz açayım mı efendim?", "down": "Sesi biraz kısayı
 
 
 @tool("media_control", "ZATEN AÇIK olan müzik/video oynatıcıyı kontrol eder: devam et, durdur, sonraki, önceki. "
-      "Yeni bir şarkı ya da video aramak/açmak için kullanma (onun için web_search).",
+      "Yeni bir şarkı, liste ya da video açmak ya da bir listenin içinden şarkı seçmek için KULLANMA "
+      "(onlar için spotify_play ya da web_search).",
       {"action": {"type": "string", "enum": list(_ACTIONS)}}, ["action"],
       confirm_text=lambda c, a: _Q_MEDIA.get(a.get("action"), "Bunu yapayım mı efendim?"))
 def media_control(ctx, action: str):
@@ -60,7 +61,8 @@ def current_volume() -> int | None:
         return None
 
 
-@tool("set_volume", "Sistem ses seviyesini ayarlar: yüzde olarak, ya da biraz aç / biraz kıs / sessize al.",
+@tool("set_volume", "BİLGİSAYARIN genel ses seviyesini ayarlar: yüzde olarak, ya da biraz aç / biraz kıs / "
+      "sessize al. Spotify'ın kendi sesi için player_volume kullan.",
       {"percent": INT | {"minimum": 0, "maximum": 100, "description": "Hedef yüzde (ör. 40)"},
        "change": {"type": "string", "enum": ["up", "down", "mute", "unmute"],
                   "description": "Yüzde verilmediyse: aç, kıs, sessize al, sesi geri aç"}},

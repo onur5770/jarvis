@@ -225,7 +225,7 @@ def open_project_with_claude(ctx, project: str):
 
 # ------------------------------------------------------------------- ekran
 
-@tool("screen", "Ekran görüntüsü alır veya ekranı kilitler.",
+@tool("screen", "SADECE ekran görüntüsü (screenshot, ss) alır ya da ekranı KİLİTLER. Parlaklık için set_brightness kullan.",
       {"action": {"type": "string", "enum": ["screenshot", "lock"]}}, ["action"],
       confirm_text=lambda c, a: "Ekranı kilitleyeyim mi efendim?" if a.get("action") == "lock"
       else "Ekran görüntüsü alayım mı efendim?")

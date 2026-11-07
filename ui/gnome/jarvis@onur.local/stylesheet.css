@@ -1,0 +1,223 @@
+/* ---- üst çubuk: yüz hapı */
+.jarvis-panel-button {
+    -natural-hpadding: 4px;
+    -minimum-hpadding: 4px;
+}
+.jarvis-pill {
+    border-radius: 99px;
+    padding: 1px 9px;
+    background-color: rgba(255, 255, 255, 0.07);
+    transition-duration: 220ms;
+}
+.jarvis-pill-active {
+    background-color: rgba(158, 204, 255, 0.20);
+    box-shadow: 0 0 8px rgba(158, 204, 255, 0.25);
+}
+.jarvis-pill-confirm {
+    background-color: rgba(245, 194, 107, 0.22);
+    box-shadow: 0 0 8px rgba(245, 194, 107, 0.25);
+}
+.jarvis-pill-off {
+    background-color: transparent;
+}
+
+/* Jarvis paneli — "minimal" tema. Renkler theme.js ile aynı tutulur. */
+
+.jarvis-card {
+    background-color: rgba(20, 22, 26, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    padding: 14px 14px 12px 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    color: #e8eaed;
+    font-size: 10.5pt;
+}
+
+/* ---- başlık */
+.jarvis-header {
+    spacing: 12px;
+    padding: 2px 2px 10px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.jarvis-face-big {
+    padding: 6px 4px;
+}
+.jarvis-title {
+    font-weight: 600;
+    font-size: 11.5pt;
+    letter-spacing: 0.4px;
+}
+.jarvis-status {
+    color: #9aa0a6;
+    font-size: 9pt;
+    padding-top: 1px;
+}
+.jarvis-icon-btn {
+    border-radius: 99px;
+    padding: 7px;
+    color: #9aa0a6;
+}
+.jarvis-stop-btn {
+    color: #e8eaed;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+.jarvis-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #e8eaed;
+}
+
+/* ---- konuşma dökümü */
+.jarvis-scroll {
+    padding: 8px 0 4px 0;
+}
+.jarvis-list {
+    spacing: 8px;
+    padding: 0 4px;
+}
+.jarvis-empty {
+    color: #6f757b;
+    font-size: 9.5pt;
+    padding: 24px 0;
+    text-align: center;
+}
+.jarvis-row-user {
+    padding-left: 48px;
+}
+.jarvis-row-jarvis,
+.jarvis-row-confirm {
+    padding-right: 28px;
+}
+.jarvis-msg {
+    line-height: 1.35;
+}
+.jarvis-msg-user {
+    background-color: rgba(255, 255, 255, 0.075);
+    border-radius: 14px;
+    padding: 7px 11px;
+}
+.jarvis-msg-jarvis {
+    color: #e8eaed;
+    padding: 2px 0 2px 10px;
+    border-left: 2px solid rgba(158, 204, 255, 0.55);
+}
+.jarvis-msg-confirm {
+    color: #f5c26b;
+    padding: 2px 0 2px 10px;
+    border-left: 2px solid rgba(245, 194, 107, 0.7);
+}
+.jarvis-msg-system {
+    color: #6f757b;
+    font-size: 8.5pt;
+    font-style: italic;
+    padding-left: 12px;
+}
+
+/* ---- onay kutusu */
+.jarvis-confirm {
+    background-color: rgba(245, 194, 107, 0.08);
+    border: 1px solid rgba(245, 194, 107, 0.28);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin: 6px 0 2px 0;
+    spacing: 10px;
+}
+.jarvis-confirm-text {
+    color: #f3d9a8;
+}
+.jarvis-confirm-buttons {
+    spacing: 8px;
+}
+.jarvis-btn {
+    border-radius: 99px;
+    padding: 5px 16px;
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #e8eaed;
+    font-weight: 500;
+}
+.jarvis-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+.jarvis-btn-primary {
+    background-color: #f5c26b;
+    color: #1d1a14;
+}
+.jarvis-btn-primary:hover {
+    background-color: #f8d08a;
+}
+
+/* ---- yazı kutusu */
+.jarvis-entry {
+    margin-top: 8px;
+    border-radius: 12px;
+    padding: 8px 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #e8eaed;
+    caret-color: #9eccff;
+    selection-background-color: rgba(158, 204, 255, 0.35);
+}
+.jarvis-entry:focus {
+    border: 1px solid rgba(158, 204, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+.jarvis-entry StLabel.hint-text {
+    color: #6f757b;
+}
+
+/* ---- tam ekran HUD */
+.jarvis-hud {
+    background-color: rgba(8, 10, 14, 0.55);
+}
+.jarvis-hud-state, .jarvis-hud-user, .jarvis-hud-reply {
+    text-align: center;
+}
+.jarvis-hud-center {
+    spacing: 14px;
+}
+.jarvis-hud-state {
+    color: rgba(158, 204, 255, 0.85);
+    font-size: 10pt;
+    letter-spacing: 3px;
+    padding-top: 12px;
+}
+.jarvis-hud-user {
+    color: rgba(232, 234, 237, 0.55);
+    font-size: 15pt;
+    padding-top: 22px;
+}
+.jarvis-hud-reply {
+    color: #eef0f2;
+    font-size: 22pt;
+    font-weight: 300;
+}
+.jarvis-hud-corner {
+    padding: 44px 56px;
+}
+.jarvis-hud-clock {
+    color: #eef0f2;
+    font-size: 40pt;
+    font-weight: 200;
+}
+.jarvis-hud-date {
+    color: rgba(232, 234, 237, 0.6);
+    font-size: 11pt;
+}
+.jarvis-hud-bar {
+    spacing: 10px;
+    padding: 8px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+.jarvis-hud-confirm {
+    spacing: 8px;
+    padding-right: 6px;
+}
+.jarvis-hud-icon-btn {
+    border-radius: 99px;
+    padding: 9px;
+    color: #c9ccd0;
+}
+.jarvis-hud-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #fff;
+}
