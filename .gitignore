@@ -1,5 +1,6 @@
 .venv/
-models/
+models/*
+!models/piper/
 bench/out/
 __pycache__/
 *.pyc

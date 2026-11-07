@@ -63,14 +63,25 @@ cd ~/jarvis
 .venv/bin/python -m pytest -q                   # testler
 /usr/bin/python3 ui/window/jarvis_window.py     # normal pencere (sistem Python'u, GTK4)
 ```
-- Modeller git'te yok (`models/`): Piper `eren.onnx`, openWakeWord `hey_jarvis` (pip paketiyle gelir), Whisper (Hugging Face önbelleği), Ollama `qwen3.5:4b`.
-- Python 3.12 venv; bağımlılıklar: faster-whisper, openwakeword (--no-deps), piper-tts, trnorm (Ahenk), ollama, dbus-fast, pyyaml, numpy.
+- **Sıfırdan kurulum:**
+  ```bash
+  python3.12 -m venv .venv
+  .venv/bin/pip install --no-deps -r requirements.txt   # --no-deps: openwakeword'ün eski bağımlılıkları kurulmasın
+  ollama pull qwen3.5:4b                                 # beyin
+  # Whisper modeli ilk açılışta kendiliğinden iner (sonra hep yerelden yüklenir)
+  # Yankı engelleme (söz kesme için): PipeWire ayarı
+  cp system/pipewire/60-jarvis-echo-cancel.conf ~/.config/pipewire/pipewire.conf.d/
+  systemctl --user restart pipewire wireplumber          # dikkat: açık müzik/ses kesilir
+  sudo apt install playerctl                             # medya kontrolü
+  ```
+- Ses modeli repoda: `models/piper/eren.onnx` (+ `.json`). openWakeWord `hey_jarvis` pip paketiyle gelir.
+- Görünmez test oturumu senaryo örnekleri: `ui/gnome/dev/senaryolar/` → `ui/gnome/test-headless.sh ui/gnome/dev/senaryolar/pencere-ve-hud.sh`
 - Kişisel veriler git'e girmez (`data/`): hafıza, hatırlatıcılar, rehber, Spotify jetonu (`data/spotify.json`, yeniden giriş: `.venv/bin/python -m jarvis.tools.spotify_auth`).
 
 ## Arayüz kurulumu (GNOME 46, Wayland)
 - Eklenti: `ln -s ~/jarvis/ui/gnome/jarvis@onur.local ~/.local/share/gnome-shell/extensions/` + `enabled-extensions` listesine ekle, oturumu bir kez kapatıp aç.
 - Eklenti **yükleyici** yapıda (`extension.js` → `impl/`): sonraki kod değişikliklerinde oturum kapatmak gerekmez, `gnome-extensions disable/enable jarvis@onur.local` yeter.
-- Görünmez test oturumu (gerçek ekrana dokunmaz): `ui/gnome/test-headless.sh senaryo.sh` (ekran görüntüsü, Eval; örnek senaryolar için koda bak).
+- Görünmez test oturumu (gerçek ekrana dokunmaz): `ui/gnome/test-headless.sh senaryo.sh` (ekran görüntüleri `$JARVIS_TEST_DIR/shots/`; örnekler `ui/gnome/dev/senaryolar/`).
 - Uygulama menüsü kaydı: `ui/desktop/io.github.onur5770.Jarvis.Window.desktop` (henüz kurulmadı → Aşama 4).
 - Çekirdek ↔ arayüz: D-Bus `io.github.onur5770.Jarvis` (`jarvis/bus.py` başındaki açıklama).
 
